@@ -18,23 +18,25 @@ never resolve Google Mobile Ads.
 
 ## Installation
 
-Add **both** packages, at the **same version**. Each `MonetKitAds` release is
-built against the MonetKit release with the same number and pins it `exact:`, so
-a mismatched pair does not resolve.
+Add **both** packages with the usual version rule, **Up to Next Major Version**.
+You do not keep the two in step yourself: each `MonetKitAds` release requires the
+MonetKit release with the same number, so SwiftPM always resolves a matching pair.
+To try a beta, pin it with `exact:` on both packages instead: SwiftPM never picks
+a pre-release for `from:`.
 
 ### Xcode
 
 1. **File → Add Package Dependencies…**
 2. Add `https://github.com/supremetech/monetkit-ios-sdk-public.git`, product `MonetKit`.
 3. Add `https://github.com/supremetech/monetkit-ios-ads-public.git`, product `MonetKitAds`, with the same
-   version rule.
+   version rule (Up to Next Major Version from `1.2.0`).
 
 ### Package.swift
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/supremetech/monetkit-ios-sdk-public.git", exact: "<version>"),
-    .package(url: "https://github.com/supremetech/monetkit-ios-ads-public.git", exact: "<version>")
+    .package(url: "https://github.com/supremetech/monetkit-ios-sdk-public.git", from: "1.2.0"),
+    .package(url: "https://github.com/supremetech/monetkit-ios-ads-public.git", from: "1.2.0")
 ],
 targets: [
     .target(
