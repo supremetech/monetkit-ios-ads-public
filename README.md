@@ -22,10 +22,6 @@ Add **both** packages with the same rule, **Up to Next Major Version**. You do
 not keep the two in step yourself: each `MonetKitAds` release requires the
 MonetKit release with the same number, so SwiftPM always resolves a matching pair.
 
-Until 1.2.0 ships, the only release is a beta: pin it with `exact:` on both
-packages. A range from a stable version, such as `from: "1.2.0"`, never picks a
-pre-release.
-
 ### Xcode
 
 1. **File → Add Package Dependencies…**
