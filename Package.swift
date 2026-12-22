@@ -17,7 +17,7 @@ let package = Package(
     dependencies: [
         // Exactly the core this binary was built with: the two ship as a pair,
         // always under the same version number.
-        .package(url: "https://github.com/supremetech/monetkit-ios-sdk-public.git", exact: "1.2.0"),
+        .package(url: "https://github.com/supremetech/monetkit-ios-sdk-public.git", exact: "1.2.1"),
         // From the version MonetKitAds was built against up to the next major.
         // Not lower: a binary built against a newer Google can reference a symbol
         // an older one lacks. Not past the major: Google removes API there.
@@ -26,8 +26,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "MonetKitAds",
-            url: "https://github.com/supremetech/monetkit-ios-ads-public/releases/download/1.2.0/MonetKitAds.xcframework.zip",
-            checksum: "0d37ac32d7598b4e349f91df951278e448843b8740ada1d6531401165ca8b953"
+            url: "https://github.com/supremetech/monetkit-ios-ads-public/releases/download/1.2.1/MonetKitAds.xcframework.zip",
+            checksum: "f81eb13b6e449e4e42e50d45ee23f33e06f128b7556cceb74d2fd553776166aa"
         ),
         // A binary target cannot declare dependencies; this empty source target
         // carries MonetKitAds's dependencies on the core and on Google instead.
